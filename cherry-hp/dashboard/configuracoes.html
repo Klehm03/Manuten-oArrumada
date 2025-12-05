@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Clínica Médica</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>CherryHP</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div onclick="window.location.href = 'index.html'" class="menu-item" data-page="dashboard">
+                    <span>🏠</span> Dashboard
+                </div>
+                <div onclick="window.location.href = 'pacientes.html'" class="menu-item" data-page="pacientes">
+                    <span>👨‍👩‍👧‍👦</span> Pacientes
+                </div>
+                <div onclick="window.location.href = 'consultas.html'" class="menu-item" data-page="consultas">
+                    <span>📅</span> Consultas
+                </div>
+                <div onclick="window.location.href = 'medicos.html'" class="menu-item" data-page="medicos">
+                    <span>👨‍⚕️</span> Médicos
+                </div>
+                <div onclick="window.location.href = 'prontuarios.html'" class="menu-item" data-page="prontuarios">
+                    <span>📋</span> Prontuários
+                </div>
+                <div onclick="window.location.href = 'financeiro.html'" class="menu-item" data-page="financeiro">
+                    <span>💰</span> Financeiro
+                </div>
+                <div onclick="window.location.href = 'configuracoes.html'" class="menu-item active" data-page="configuracoes">
+                    <span>⚙️</span> Configurações
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <h1>Configurações do Sistema</h1>
+                <div class="user-info">
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <span>Admin</span>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="../perfil.html">Meu Perfil</a>
+                            <a href="#" id="notificationsLink">Notificações <span class="notification-badge">3</span></a>
+                            <a href="#" id="changePasswordLink">Alterar Senha</a>
+                            <a href="../index.html">Sair</a>
+                        </div>
+                    </div>
+                    <button class="logout-btn">Sair</button>
+                </div>
+            </div>
+            
+            <div class="page-title">
+                <h2>Configurações Gerais da Clínica</h2>
+            </div>
+            
+            <div class="settings-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="clinica">Dados da Clínica</button>
+                    <button class="tab-btn" data-tab="horarios">Horários</button>
+                    <button class="tab-btn" data-tab="usuarios">Usuários</button>
+                    <button class="tab-btn" data-tab="backup">Backup</button>
+                    <button class="tab-btn" data-tab="integracao">Integrações</button>
+                </div>
+                
+                <div class="tab-content active" id="clinica-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Informações da Clínica</h3>
+                        </div>
+                        
+                        <form id="clinica-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clinica-nome">Nome da Clínica</label>
+                                    <input type="text" id="clinica-nome" value="CherryHP" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="clinica-cnpj">CNPJ</label>
+                                    <input type="text" id="clinica-cnpj" value="12.345.678/0001-90" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clinica-endereco">Endereço</label>
+                                <input type="text" id="clinica-endereco" value="Av. Principal, 1234 - Centro">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clinica-telefone">Telefone</label>
+                                    <input type="tel" id="clinica-telefone" value="(11) 3333-4444" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="clinica-email">E-mail</label>
+                                    <input type="email" id="clinica-email" value="contato@cherryhp.com.br" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clinica-logo">Logo</label>
+                                <input type="file" id="clinica-logo">
+                                <small>Formatos aceitos: JPG, PNG (máx. 2MB)</small>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-danger">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="horarios-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Horário de Funcionamento</h3>
+                        </div>
+                        
+                        <form id="horarios-form">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Dia</th>
+                                        <th>Abre</th>
+                                        <th>Fecha</th>
+                                        <th>Intervalo</th>
+                                        <th>Atendimento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Segunda-feira</td>
+                                        <td><input type="time" value="08:00"></td>
+                                        <td><input type="time" value="18:00"></td>
+                                        <td><input type="time" value="12:00"> - <input type="time" value="13:00"></td>
+                                        <td><input type="checkbox" checked></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Terça-feira</td>
+                                        <td><input type="time" value="08:00"></td>
+                                        <td><input type="time" value="18:00"></td>
+                                        <td><input type="time" value="12:00"> - <input type="time" value="13:00"></td>
+                                        <td><input type="checkbox" checked></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-danger">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Salvar Horários</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Feriados e Exceções</h3>
+                            <button class="btn btn-primary">Adicionar Feriado</button>
+                        </div>
+                        
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Recorrência</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01/01/2024</td>
+                                    <td>Ano Novo</td>
+                                    <td>Anual</td>
+                                    <td>
+                                        <button class="btn btn-primary">Editar</button>
+                                        <button class="btn btn-danger">Remover</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                                
+                <div class="tab-content" id="usuarios-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Usuários do Sistema</h3>
+                            <button onclick="window.location.href = '../cadastro/usuario.html'" class="btn btn-primary">Novo Usuário</button>
+                        </div>
+                        
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Usuário</th>
+                                    <th>Perfil</th>
+                                    <th>Último Acesso</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Administrador</td>
+                                    <td>admin</td>
+                                    <td>Administrador</td>
+                                    <td>15/05/2023 09:45</td>
+                                    <td><span class="status-badge active">Ativo</span></td>
+                                    <td>
+                                        <button class="btn btn-primary">Editar</button>
+                                        <button class="btn btn-danger btn-desativar">Desativar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    const botoes = document.querySelectorAll(".btn-desativar");
+
+                    botoes.forEach(btn => {
+                        btn.addEventListener("click", function () {
+
+                            if (confirm("Tem certeza que deseja desativar e remover este usuário?")) {
+                                const linha = this.closest("tr"); 
+                                linha.remove(); 
+                            }
+
+                        });
+                    });
+
+                });
+                </script>
+                
+                <div class="tab-content" id="backup-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Backup do Sistema</h3>
+                        </div>
+                        
+                        <div class="backup-options">
+                            <div class="backup-card">
+                                <h4>Gerar Backup</h4>
+                                <p>Crie uma cópia de segurança completa do sistema</p>
+                                <button class="btn btn-primary">Gerar Backup Agora</button>
+                            </div>
+                            
+                            <div class="backup-card">
+                                <h4>Restaurar Backup</h4>
+                                <p>Recupere o sistema a partir de um backup anterior</p>
+                                <input type="file" id="backup-file">
+                                <button class="btn btn-primary">Restaurar</button>
+                            </div>
+                            
+                            <div class="backup-card">
+                                <h4>Backups Automáticos</h4>
+                                <p>Configure backups automáticos periódicos</p>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked> Ativar backups automáticos
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Frequência</label>
+                                    <select>
+                                        <option>Diariamente</option>
+                                        <option>Semanalmente</option>
+                                        <option>Mensalmente</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary">Salvar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Histórico de Backups</h3>
+                            </div>
+                            
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Tamanho</th>
+                                        <th>Tipo</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>14/05/2023 02:00</td>
+                                        <td>245 MB</td>
+                                        <td>Automático</td>
+                                        <td><span class="status-badge confirmed">Concluído</span></td>
+                                        <td>
+                                            <button class="btn btn-primary">Download</button>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="integracao-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Integrações com Terceros</h3>
+                        </div>
+                        
+                        <div class="integrations-grid">
+                            <div class="integration-card">
+                                <div class="integration-header">
+                                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIQEBIPDxAVDw8QFRcVEA8VEhMPDw8PFRUWFhUVFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGismICYrKysrLS0tLSstLS4tLTAtLS0tLS0xNi0rLS4tLS0tLy0tLS0tLS0tLS0tLS0tKy0tLf/AABEIAKcBLgMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAAAAQMGAgUHBP/EAEUQAAIBAgIHAwgHBgQHAQAAAAECAAMRBDEFBhIhQVHwImFxBxMygZGxwdEkQlJicqHhFCNzdJKzM4KywkNEk5TS0/EW/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAECAwQF/8QAKhEAAgIBAwMDAwUBAAAAAAAAAAECEQMEEjEhIkEzUYETFGEyQnGRsSP/2gAMAwEAAhEDEQA/ALKZgI3a5goniHOZQJhCAWHVChdnqcgFHid59w9s9GldE1MRWvuSmoADHM5k2Hzns1dw+xQXm5LH15fkBNkJ6WPCnjUX/Jsl0Nbg9B0aYtsbZObML/lkJqtLat5vQ3jM0+P+U/CWiEvLBBqqJ2o5m9MqbEWI3EcbzG8v+ktE064uws/Bxn6+YlXqav1hU2Nm4OT37Fud+HhOHJgnB+5k4NGqU8pbNXcDWTtOxRD/AMM7y3fb6s9eitC06HaNnqfa4DwE8em9YAl0o9p8i+ar4czNIYlj75sslXVmy0hpanQIDklj9UbyBzM9WGxCVF2kYMPceR5Tmz1SxJY3J3knfc989GDxz0m2kYqfHcRyI4wtW91tdB9Q6NCaTResCVLLU/dvzv2G8Dw8DN3O2E4zVounYoQhLkhCKEAIQgYAdZRdZRxQA6yi6yjigB1lF1lHFADrKLrKOKAHWUXWUcUAXWUR63RmKALrKB63QiMAIo4oB4G0fgvu/wDVb/ymIwGCJsGFzwFUk++ajRuhqlWzegn2jx8BxlnwOjKdH0RduLne3q5eqcWNOf7FRRdfB5v/AM/Q5N/UZg+r1AcXHrHym5kVVL750fQx+yLUjFWCgKuQAA8AJnTq33GQQmpJ64id08+2eclZeyAIBCDCS+Z75Gy2zgHm0lhnq0ytJ9lt9xltj7N+EpWJw7IxV1KsMwZfZDisCtdbOPB8mU+PwnNnwb+5clZRsoLLIyJt9KaLeg1jvXg4yPjyM1zLPOaadMxaojV5udFadqUrKx26f2TmPA8JpWWINEZOLtEp0dHwGkKdYXptv4qdzKe8T0u9gSdwGZ4WnNqGIZCGUlSMiDYibLGabqVaYpsR94jdt8r/ACnZHWdvVdS6mbNtYL4hbG1C+yfvX3bR8PdeWWc2vLvoDGedoi57SdlvgfWJOmzOUmpCErNlFCE7TQcxjigBFHFAGYoGEAUIRQAijMUARhCEAURgYjACIxxGAaPV3SWwfNOey3on7LcvA+/xlnnPgZaNC6T84uwx7ajM5svPx5zh0ub9j+DOEvDN1MWJ4C8i86ehEap6E7jQCh5GGweRmabR4yUCAQKhvkZ6IQgBAreFoQCMUfZyiepwH/ySzCpTvAPM6BgQwuDmDvBld0poMi70QSvFM2HhzH5yyMts4plkwxyLqQ0mc9dZC4ln1lpUhY5VTvsOI5tKy08vJDZLazFqjBTJVMgvvkimVZUmvNvq3jfN1tkns1OyfH6p9vvmmBjDRFuLtEp0zpcc8WicZ56kr/Wyb8Qz6757J7MZKSteToscxjilgBhCKAMxQhAEYQigBCERgBEYQgChCIwBRRxQCjgySjVKMGU2K7we+QgzZ6P0S1TtN2E5kdo+A+M8SMXJ1E50m+CwYHFCqgYbj9Zfstx9XGemQYbDrTXZQWHHiSeZPEyaezC67uTdEtJ7bpPeeSTUXvu4+EsSSwhCAOEUcAIoQgCYXmp0xj1oLnd29Fb/AJnum3mqxmjKVRy7KSxzO0+/1XlMm7b28kO66FJxFcuxZjcnMzzMZdG0BQPBh6/nIm1ao82HrHynn/a5DPYymTNTLW2q1I5Ow9QmI1VUmwqkf5b+6Q9Pk9iNjK0DC8sraonhWH9B+cjbVOpwqKfaPnKPBk9iNjMNUsdsVDSJ7NTL8Yy/K/5S4SnpqziFYMr07ggg7Tbj/TLdSJKjaFmsNoZgG28Xnbpd6jtkjWF11MoQinUWCEIoA4oGHWUAIoQ6ygCgYdZRGAKEIdZQBRGOIwBQMIQDX6K0AtOzVbO/L6in4nxmzri2/Icd+4TDSGkKdBdqo2/go9JvASoaS009c29GnwQfE8TOWU8eFUl1KtqJtNI6cAutE3P28wPwjj4zHQWkiT5qoxJb0GJ33P1b+6V8GZK1t4zE4/uJ79zM97uy/IhPzk6qAJrdDaTFWn2v8RdzDnyYT1M5M9SElJWjVOz0q1455qbWM9MsSHWcOs4dZQgHj0vXZKFR1NmUbjuNjfvlSp6x4gZvteKp8AJaNYT9GqeHxEoBM8/VTkpqn4M5to3q61VuKofUR8ZIutp+tRX1E/KVtjIXMxWbJ7lNzLeut1PjRPqaTprRhzmrj2H4yjiSLL/c5F5J3svaafwxzZl8VY+4GTppbDHKsB47S+8SgATcaG0K9c7RutMZtz7llo6nK3SSZKk2XTD4pKn+G6vbPZYNbxtJpDhMKlJQiCwHtJ5k8ZNO+N115NQkVckIxXMKbcd9jaSxSwOVHT+l/tVv+2p/+uQ4jWrSdO3nKz075bVCit/bTnW7yg+Vg9nDfif3CQzhzYpQi5b2aOhrPpSoNqnVqOAbXXD0mAPLdTznqwendKmpTDNV2S6hr4amBslhe583u3Xm98lR+iVf5hv7VKXK8UTixSlFS3s5frHrZjaWKr06eIKpTchV83RNgBlcrczpXnQE23NgFDMx3AC1yTOM64H6div4je6dL1yqMujKxXPYpg/hZ0VvyJhEYckrnb4KppzXutUcphD5qnewfZDVX9oOze+QF++ecDTBHnPpVvxEH+i9/wApB5OhTONXzltoKxpA5Gp3d9rzrN45IxQlmW6Un8FD1N05jauJ/Z8QS6hSz7aBKlMDLeAL7zxvLDrPrAmCphiNuq/+HTva9s2PITckb723nde2+3K85f5TXP7YoPoikuz6y14fQ0m5YcT62yJdYNJYtyKL1PwUVCKg8Rv9pmVfGaWw3aqNiFUb7sBWT1k7Qly1CWn+wUzTtc7XnTx87tG9/Vb1SwHjy47oorDA5R3OTs1WrOOq18LTrVwFqPfIbIZL2BI4XmzPW+O3ACwHADcIj1uknXFUkmLrOI9b44mIgsUHF1WdizksTmTnIFMmcSBp4nJzkytMwZ5laSq0hog9mCxRpOHXhmOY4iXLD1g6h1yI5+0ShhpttBaS822wx7D5n7Lc50abLse18MvCVdC1dZyai/CRQE9Q2PV1nEWFr8PGVjWHT1v3FI9o7ncHIch85vKO5EXgFUW9QmUcilJxXgizz6yt9Ff1e8Sgky9a1m2FbxX/AFCUK84tX6nwZz5GxkLTMmRmcxQayRZEDM1MEHpoPZgxAYDgcj3GdC0VjEq0w1MWA3FMtg8vCc5Uz26Mx7UHDrlky8GXkZrgzfTl+C0ZUdFhPNgMatZA6HccxxU8jPTPVUk1aNxQjikgLzn3laPYw34n9wnQZzzyvHsYb8T+4SHwYan02e7yUH6HV/mG/tUpc5SvJIfodX+Zb+1Sl2konT+lE4drm307F/xG907PVw61aJpOLpUp7LDmCLTimurfT8X/ABG+E7hR9Ffwr7hIRz6Vd8zjmsOrdfAPtDaaiDdMQt93Lat6Jmz0N5Q69Ky4hBiEH1r7FUAd+TTqfxz75V9YdScPiVZqSihXtdWUWRm5Mo3WPMRRMtPOD3Y38G10LpuhjEL0HuV9NDuqJfK4+M1Wu2rRxqK9IgV6Xog5VEP1SeG+cz1exz4TGU29FlqCnVX7pbZdT+fsnczCdl8U1ng1JHEcHpHFaOqlQWov9ek47LeKnMd4l10L5Q6VQhMUnmGP/FUlqV+ZB3r+cuGNwdOuuxWprVXkwBt4HMeqcw171VXB2xFAnzLtssh3mkx3ix4gxwZShkwq4u0dUVgQGUgqRcEG4I4EQMo3ks0mz0a1BySKJVqfcr3uvtH5y6s0k68c98VIbvaQk9XjMRg0KHtWmLQMieeEmcw5kGkO3zmStLEk4aPakIaPakNEFv1d0l5xfNOe2o7JP1l+YkesGmfNg0qZ7Z3Mw+p3eMq9KuyEMpKsMiMxI3cned55zo+vLZtL73VGWHG1UUcSQPWTOkrn6xOeaHS9ekPvr7NoXnRKeYm+jXJaHBrdcD9GP4h8ZQry9a6N9HHe49zShiY6n1H8ET5GZgZlFMChjeZgyMwBkAnVpIDPOGmatIYNnorSTUHDLvB9JeDCXzB4paqB0N1PtB5GczBmy0NpVsO980PpLfPw750YM7g6fBaEq6HQYSLDYhaiB0N1bI9ZSWemmmrRsKc68sJ7GG/E/uE6LNBrZqumkBTD1XpeaJIKhTfa8YZlni5QaRpfJCfoVb+Zb+zRl4mn1V1fXR9F6KVGqh6hqFmCgglEW27h2Pzm4kk4YuMEmcG13P0/F/xG9wnZdMaWTB4Q4mopZUVAEBszMxCgD2/lK9pjydUsTXq12xFRTVYsVCoQt+AvLJpjQ1LF0P2esCU7JBB2WDKLA7vjIo58WKcXN+/BrNFa74LEAfvhQc506vYYHuOR9RmWmdcsJhkLCqtapbs0qZ22ZuF7bgN2ZlaxfksBP7nFFRyentEetSJHh/JZY/vMWCv3KVj+ZMdRvz8bSpaAwlTG45Bm1Sr5yqeCrtbbk92Y9c6jprXTD4TFfs1ZX9EM1VRthCcgVG/Llee7QWgcPgkK4dO03p1W7VR7ZXPLuE1WsWpOHxlRq5Z6VZ7bTCzK1gALqctwGUU0IYcmOHb+o2tHWTBuu2uKpbPMuFI8Qd4lD8oetdHEIuFwx20DBqlX6jEbgq8/HKSP5L2vuxi24XosT/qmy0X5OMPTYNiKjYix9ADzdM+O+5HdeOpE3nyLbVEfkswDJRrYhhYViq0x9pUuWbwuQPUZdjEiBVCqoVVACqAFVQOAEZknTihsgomMRj/SIwaFCMjeSMLbpg08A5TztI72kryEyxJKtXnJFcc55QYwZNg9V4iZAHMz85JsG21aW+JTuufYDL9RzlH1RF69+StLxQznoaRdjf5NocGk13P0dP4n+1pRxLrr0f3NMffP5D9ZShObU+oyk+QhNnoTRLYh7ZIPSbkPmZ7NZdCCgQ9MHzZ3Hjst3zPZLbu8FdrqyvzAyUiYkSgMAZmDMCJiDJB6A0yBkKtMwZWiKNzoLTDYdrHfTb0l+I75e6FZXUOpBUi4M5bebnQGmjQbZbfSbMcVPMTp0+fY9r4/w0hKujL5FMKdYMAym6neDcWIj2p6dmplFMbzG/V4BmWExLxRGAMtMTHFAEYrxxQBRRmLrOAYn4RGM/DnAwDGIxzEmAVrWfBebq7Y9Gpv7g3Ee4+uaRjOgaawXnqLLbtDeniOHr3ic9fdPI1OPZP8MxmqZE5kTTNzIiZiUCEUJIMhMohMpBBYdSk/eOeS/GXShx9Uqepa7qh8B7z8JbaHH1cZ6mkX/L+zohwVrX6panS7y3+35yv6D0a2JewFlHpPwA+ctWs+jGxL0Ka7lG2Xbgoun57pt8Bg0ooKdMWUd+8nme+ZSwPJlbfBDjcjPBYVaKCmgsB3byeZ75liqC1Eam+9WFj3d8z/AF4w6znZtVUXOcaUwBoVCjeIPMcDPCVnQdP6M/aKe7/ES5Q3z+7Oe1LqSDmOE8rNj+nKvHgwkqMSJGRMy8jap3TJSK2AMkVp52qd0BWEnoSewGO8861hMxVEqQWHV7TRosKbm9In+g8x8ZdFYEAg3BFweFpyzzgm/wBXdPebIpVDemcj9i/wnXp9Rt7ZcGkJ+C69ZRdZRBuINxzvutAnq89I1DrKHWUL9XmN/hxgDi6yhfq8V+rwA6yiiJ6vAnq8ACerRX6tF1n3xdZwBE+7lAnq0R+HOB63wDG/Voj1ujPW+YnrfAItN6aXDjZWzVSNw4L3n5Sh16pZixzJJPDeTczKtULEljcnMnfvkDGeNlyvI7ZhKVmLGRkzImYGZoqF4xMZksAkWZATFZnIZBdNS6I8y7fft7FB/wB0sSLbKafVJLYVT9pmPsOz8Juf04z2NMqxROiPA/14Q/ThF+vGH6cZsWH8uXfDrKY9Zx9ZwA+XKVPW/RH/ADFMfxABax+1LX8ucVRAwKsAVO4i+YtMs2JZI0yGrOUGRsJt9YNFnD1LDfTbeh7uXjNSZ47Ti6ZztUQuJEZ6GEhcQiAUyVTPODJkMMEoMLxCT4PDmq6013liB7TK8guWptaq1Ih99NTZCc78R4SwSHBYZaSLTXJfVc8TJb9Xnt4YuMEmdKVIZ63Rfpwi6ziPy4zQkZ63TH9OEZPV4v04wBdZQ6ygYus4Ausu+LrKHWffF1nAD5coj1uh8ucR63wAPW6I9bous4HrfAOeNI2ihPBRymBmBhCSSKZLCEMEqzIQhKkHRtXVthaXeCfaSfjNjf4QhPbxemv4R0rgL/GEITQkL/H3wvCEAL+6F4QgHi0tgFxFM0znmh+y05tiKRRmQ5qSD4iEJ52uik0zLIiAyJxCE4kZERzkiwhJYJBLlqXo8BTXbM9lONhxPwjhNtKk8qs0xq2Wi/vmN4QnrmwExfpCEAV4X+EUIAiYXhCAYk9euK8IQBE+6ImEIBjEYQgH/9k=" alt="Logo TISS">
+                                    <h4>TISS - Troca de Informação em Saúde Suplementar</h4>
+                                </div>
+                                <p>Padrão para comunicação com operadoras de saúde</p>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox"> Ativar integração
+                                    </label>
+                                </div>
+                                <button class="btn">Configurar</button>
+                            </div>
+                            
+                            <div class="integration-card">
+                                <div class="integration-header">
+                                    <img src="data:image/png;base64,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" alt="Logo Certificado Digital">
+                                    <h4>Certificado Digital</h4>
+                                </div>
+                                <p>Assinatura digital de documentos e NF-e</p>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked> Ativar integração
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Certificado</label>
+                                    <input type="file">
+                                </div>
+                                <button class="btn">Salvar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../script.js"></script>
+    <script>
+        // Controle das abas
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Remove active de todos os botões e conteúdos
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Adiciona active ao botão clicado e ao conteúdo correspondente
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Simular geração de backup
+        document.querySelector('.backup-card .btn-primary').addEventListener('click', function() {
+            alert('Backup gerado com sucesso (simulado)');
+        });
+    </script>
+</body>
+</html>
